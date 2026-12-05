@@ -1277,9 +1277,12 @@ function setFoodState(visible, imageType = "withFood") {
 
 function buildFrameUrls(cfg) {
   const urls = [];
+  const folderNfd = cfg.folderPath.normalize("NFD");
+  const prefixNfd = cfg.prefix.normalize("NFD");
+
   for (let i = cfg.startIndex; i <= cfg.endIndex; i++) {
     const numStr = String(i).padStart(cfg.digits, "0");
-    const rawPath = `${cfg.folderPath}/${cfg.prefix}${numStr}.${cfg.ext}`;
+    const rawPath = `${folderNfd}/${prefixNfd}${numStr}.${cfg.ext}`;
     urls.push(encodeURI(rawPath));
   }
   return urls;
