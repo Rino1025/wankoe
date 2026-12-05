@@ -26,7 +26,7 @@ const DOG_PROFILES = [
   {
     id: "chihuahua",
     name: "チワワタイプ",
-    iconPath: "./assets/icon/1.png",
+    iconPath: "./icon/1.png",
     catch: "元気いっぱいな、パワーのある声",
     intro: "高めでテンポがよく、まっすぐ芯の通った声です。\n前向きなエネルギーと存在感で、パッと惹きつけます。",
     traits: { pitchHigh: true, tempoFast: true, thickTone: false }
@@ -34,7 +34,7 @@ const DOG_PROFILES = [
   {
     id: "maltese",
     name: "マルチーズタイプ",
-    iconPath: "./assets/icon/2.png",
+    iconPath: "./icon/2.png",
     catch: "気品のある優しい声",
     intro: "高めでおだやかな話し方に、澄んだ落ち着きがある声です。\n上品さと愛らしさを兼ね備え、まわりの空気をふんわり和らげます。",
     traits: { pitchHigh: true, tempoFast: false, thickTone: false }
@@ -42,7 +42,7 @@ const DOG_PROFILES = [
   {
     id: "toypoodle",
     name: "トイプードルタイプ",
-    iconPath: "./assets/icon/3.png",
+    iconPath: "./icon/3.png",
     catch: "ぱっと明るく、親しみやすい声",
     intro: "高めでハキハキとした話し方に、豊かな表情とあたたかみがある声です。\n軽やかで親しみやすい空気を生み出します。",
     traits: { pitchHigh: true, tempoFast: true, thickTone: true }
@@ -50,7 +50,7 @@ const DOG_PROFILES = [
   {
     id: "samoyed",
     name: "サモエドタイプ",
-    iconPath: "./assets/icon/4.png",
+    iconPath: "./icon/4.png",
     catch: "やさしさでまわりを癒やす、あたたかな声",
     intro: "高めでおだやかな話し方に、包み込むようなやさしさがある声です。\nまわりにほっとする安心感を広げます。",
     traits: { pitchHigh: true, tempoFast: false, thickTone: true }
@@ -58,7 +58,7 @@ const DOG_PROFILES = [
   {
     id: "corgi",
     name: "コーギータイプ",
-    iconPath: "./assets/icon/5.png",
+    iconPath: "./icon/5.png",
     catch: "陽気でパワフルな声",
     intro: "落ち着いた低音でありながらテンポが速く、キレのある声です。\n軽快で弾むようなリズムがあり、聞いている人をパッと明るい気分にします。",
     traits: { pitchHigh: false, tempoFast: true, thickTone: false }
@@ -66,7 +66,7 @@ const DOG_PROFILES = [
   {
     id: "golden",
     name: "ゴールデンレトリバータイプ",
-    iconPath: "./assets/icon/6.png",
+    iconPath: "./icon/6.png",
     catch: "包容力と安心感のある、おだやかな声",
     intro: "低めでゆったりした話し方に、まっすぐ誠実な印象がある声です。\n寄り添うような落ち着きで、安心感を与えます。",
     traits: { pitchHigh: false, tempoFast: false, thickTone: false }
@@ -74,7 +74,7 @@ const DOG_PROFILES = [
   {
     id: "schnauzer",
     name: "シュナウザータイプ",
-    iconPath: "./assets/icon/7.png",
+    iconPath: "./icon/7.png",
     catch: "スマートで、落ち着いた声",
     intro: "低めでテンポがよく、ほどよい深みとメリハリがある声です。\n洗練されたスマートな印象で、落ち着きと信頼感があります。",
     traits: { pitchHigh: false, tempoFast: true, thickTone: true }
@@ -82,7 +82,7 @@ const DOG_PROFILES = [
   {
     id: "husky",
     name: "シベリアンハスキータイプ",
-    iconPath: "./assets/icon/8.png",
+    iconPath: "./icon/8.png",
     catch: "クールで大人っぽい、深みのある声",
     intro: "低めでゆとりのある話し方に、重厚な落ち着きが重なる声です。\n言葉のあとに心地よい余白が残り、静かで大人っぽい存在感を放ちます。",
     traits: { pitchHigh: false, tempoFast: false, thickTone: true }
@@ -925,7 +925,6 @@ function finishDiagnosisAndShowResult() {
 
   const callingSteps = summarizeCallingSteps();
 
-  // 10回の呼びかけごとの平均ピッチ・抑揚SD・平均発話秒数を平均して診断結果を算出
   const validPitches = callingSteps
     .map((s) => s.avgF0Hz)
     .filter((v) => typeof v === "number");
@@ -1004,7 +1003,6 @@ function finishDiagnosisAndShowResult() {
   resCatchPaw.alt = `${matched.name} 肉球アイコン`;
   resIntro.textContent = matched.intro;
 
-  // 簡易グラフ反映（10回の平均値による声の高さ・抑揚・話すテンポ）
   const pitchPct = calcCenteredGaugePct(avgF0, THRESHOLDS.pitchHz, 75, false);
   const tonePct = calcCenteredGaugePct(sdF0, THRESHOLDS.intonationSd, 24, false);
   const tempoPct = calcCenteredGaugePct(meanUtteranceSec, THRESHOLDS.utteranceMeanSec, 0.7, true);
@@ -1048,14 +1046,14 @@ async function sendDiagnosisToSheet() {
 
 // ===== 連番PNGアニメーション制御 =====
 const FOOD_PATHS = {
-  withFood: "./assets/bg/エサあり.png",
-  noFood: "./assets/bg/エサなし.png"
+  withFood: "./bg/エサあり.png",
+  noFood: "./bg/エサなし.png"
 };
 
 const MOTIONS = {
   sleep: {
     label: "睡眠",
-    folderPath: "./assets/dog-png/睡眠",
+    folderPath: "./睡眠",
     prefix: "睡眠_export",
     startIndex: 0,
     endIndex: 40,
@@ -1066,7 +1064,7 @@ const MOTIONS = {
   },
   halfAwake: {
     label: "途中覚醒",
-    folderPath: "./assets/dog-png/途中覚醒",
+    folderPath: "./途中覚醒",
     prefix: "中途覚醒_export",
     startIndex: 0,
     endIndex: 40,
@@ -1077,7 +1075,7 @@ const MOTIONS = {
   },
   awake: {
     label: "覚醒",
-    folderPath: "./assets/dog-png/覚醒",
+    folderPath: "./覚醒",
     prefix: "覚醒_export",
     startIndex: 0,
     endIndex: 60,
@@ -1088,7 +1086,7 @@ const MOTIONS = {
   },
   standBack: {
     label: "奥でたたずむ",
-    folderPath: "./assets/dog-png/奥でたたずむ",
+    folderPath: "./奥でたたずむ",
     prefix: "奥でたたずむ_export",
     startIndex: 0,
     endIndex: 40,
@@ -1099,7 +1097,7 @@ const MOTIONS = {
   },
   scratchBack: {
     label: "奥でカリカリ",
-    folderPath: "./assets/dog-png/奥でカリカリ",
+    folderPath: "./奥でカリカリ",
     prefix: "奥でカリカリ_export",
     startIndex: 0,
     endIndex: 40,
@@ -1110,7 +1108,7 @@ const MOTIONS = {
   },
   backIdle: {
     label: "後ろ姿待機",
-    folderPath: "./assets/dog-png/後ろ姿待機",
+    folderPath: "./後ろ姿待機",
     prefix: "背後奥待機_export",
     startIndex: 0,
     endIndex: 40,
@@ -1121,7 +1119,7 @@ const MOTIONS = {
   },
   noticeBack: {
     label: "奥で気が付く",
-    folderPath: "./assets/dog-png/奥で気が付く",
+    folderPath: "./奥で気が付く",
     prefix: "奥で気が付く_export",
     startIndex: 0,
     endIndex: 40,
@@ -1132,7 +1130,7 @@ const MOTIONS = {
   },
   tiltHead: {
     label: "首傾げ",
-    folderPath: "./assets/dog-png/首傾げ",
+    folderPath: "./首傾げ",
     prefix: "首傾げ_export",
     startIndex: 0,
     endIndex: 60,
@@ -1145,7 +1143,7 @@ const MOTIONS = {
   },
   walkBack: {
     label: "後ろ歩き",
-    folderPath: "./assets/dog-png/後ろ歩き",
+    folderPath: "./後ろ歩き",
     prefix: "背後歩行_export",
     startIndex: 0,
     endIndex: 40,
@@ -1156,7 +1154,7 @@ const MOTIONS = {
   },
   runHappy: {
     label: "喜びながら走ってくる",
-    folderPath: "./assets/dog-png/喜びながら走ってくる",
+    folderPath: "./喜びながら走ってくる",
     prefix: "嬉しそうに駆け寄る_export",
     startIndex: 0,
     endIndex: 30,
@@ -1169,7 +1167,7 @@ const MOTIONS = {
   },
   sitFlat: {
     label: "おすわりぺたんこ",
-    folderPath: "./assets/dog-png/おすわりぺたんこ",
+    folderPath: "./おすわりぺたんこ",
     prefix: "おすわり_export",
     startIndex: 0,
     endIndex: 40,
@@ -1180,7 +1178,7 @@ const MOTIONS = {
   },
   sit: {
     label: "おすわり",
-    folderPath: "./assets/dog-png/おすわり",
+    folderPath: "./おすわり",
     prefix: "おすわり_export",
     startIndex: 0,
     endIndex: 40,
@@ -1191,7 +1189,7 @@ const MOTIONS = {
   },
   paw: {
     label: "お手",
-    folderPath: "./assets/dog-png/お手",
+    folderPath: "./お手",
     prefix: "おて_export",
     startIndex: 0,
     endIndex: 40,
@@ -1202,7 +1200,7 @@ const MOTIONS = {
   },
   okawari: {
     label: "おかわり",
-    folderPath: "./assets/dog-png/おかわり",
+    folderPath: "./おかわり",
     prefix: "おかわり_export",
     startIndex: 0,
     endIndex: 40,
@@ -1213,7 +1211,7 @@ const MOTIONS = {
   },
   eat: {
     label: "ごはん食べる",
-    folderPath: "./assets/dog-png/ごはん食べる",
+    folderPath: "./ごはん食べる",
     prefix: "ご飯を食べる餌無し_export",
     startIndex: 0,
     endIndex: 40,
@@ -1224,7 +1222,7 @@ const MOTIONS = {
   },
   eatEnd: {
     label: "ごはん食べ終わり",
-    folderPath: "./assets/dog-png/ごはん食べ終わり",
+    folderPath: "./ごはん食べ終わり",
     prefix: "ごはん食べ終わり餌無し_export",
     startIndex: 0,
     endIndex: 26,
@@ -1235,7 +1233,7 @@ const MOTIONS = {
   },
   wagTailAfterEat: {
     label: "おすわりしっぽぶんぶん",
-    folderPath: "./assets/dog-png/おすわりしっぽぶんぶん",
+    folderPath: "./おすわりしっぽぶんぶん",
     prefix: "おすわりしっぽぶんぶん_export",
     startIndex: 0,
     endIndex: 40,
@@ -1246,7 +1244,7 @@ const MOTIONS = {
   },
   praiseClatter: {
     label: "カチャカチャ手無し",
-    folderPath: "./assets/dog-png/カチャカチャ手無し",
+    folderPath: "./カチャカチャ手無し",
     prefix: "カチャカチャ_export",
     startIndex: 0,
     endIndex: 20,
@@ -1257,7 +1255,7 @@ const MOTIONS = {
   },
   praiseJump: {
     label: "ぴょんぴょん手無し",
-    folderPath: "./assets/dog-png/ぴょんぴょん手無し",
+    folderPath: "./ぴょんぴょん手無し",
     prefix: "ぴょんぴょん_export",
     startIndex: 0,
     endIndex: 20,

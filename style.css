@@ -98,7 +98,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("./assets/bg/背景.png") center / cover no-repeat;
+  background: url("./bg/背景.png") center / cover no-repeat;
   opacity: 0.16;
   pointer-events: none;
   z-index: 0;
