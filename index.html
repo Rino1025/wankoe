@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>わんこえ診断</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- 1. タイトル画面 -->
+    <section id="screen-title" class="screen is-active title-with-room">
+      <div class="title-hero">
+        <h1 class="app-title">わんこえ診断</h1>
+        <p class="app-subtitle">子犬に声をかけて、あなたの声タイプを診断しよう</p>
+      </div>
+
+      <div class="top-dog-badge">
+        <div class="top-dog-ring">
+          <img src="./assets/icon/top.png" alt="わんこえ診断 子犬アイコン" class="top-dog-img" />
+        </div>
+      </div>
+
+      <div class="card-box">
+        <label for="participantIdInput" class="input-label">被験者番号（必須）</label>
+        <input
+          id="participantIdInput"
+          type="text"
+          class="text-input"
+          placeholder="例：P01"
+          autocomplete="off"
+        />
+        <p id="participantErrorText" class="error-hint" style="display: none;"></p>
+      </div>
+
+      <button id="goNameBtn" class="primary wide-btn start-btn">
+        <img src="./assets/icon/hand1.png" alt="" class="start-btn__paw start-btn__paw--left" aria-hidden="true" />
+        <span class="start-btn__label">はじめる</span>
+        <img src="./assets/icon/hand1.png" alt="" class="start-btn__paw start-btn__paw--right" aria-hidden="true" />
+      </button>
+    </section>
+
+    <!-- 2. 子犬の名前決定画面 -->
+    <section id="screen-name" class="screen">
+      <div class="name-visual-area">
+        <div class="name-dog-stage">
+          <img id="nameDogImg" class="name-dog-img" alt="おすわりぺたんこする子犬" />
+        </div>
+      </div>
+
+      <div class="name-form-area">
+        <div class="screen-header">
+          <h2 class="section-title">この子の名前を決めよう</h2>
+          <p class="section-desc">これから声をかける子犬の名前をつけてあげてね</p>
+        </div>
+
+        <div class="card-box">
+          <label for="dogNameInput" class="input-label">子犬の名前</label>
+          <input
+            id="dogNameInput"
+            type="text"
+            class="text-input"
+            placeholder="ここに名前を入力してね"
+            maxlength="16"
+            autocomplete="off"
+          />
+
+          <div class="chip-row">
+            <button type="button" class="chip-btn" data-dog-name="まる">まる</button>
+            <button type="button" class="chip-btn" data-dog-name="ぽち">ぽち</button>
+            <button type="button" class="chip-btn" data-dog-name="こむぎ">こむぎ</button>
+            <button type="button" class="chip-btn" data-dog-name="もち">もち</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="backTitleBtn" type="button">← 戻る</button>
+          <button id="startPlayBtn" type="button" class="primary">この名前でスタート！</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 診断プレイ画面 -->
+    <section id="screen-play" class="screen">
+      <div class="play-topbar">
+        <span id="stepBadge" class="info-pill">Step 1 / 4：起床</span>
+      </div>
+
+      <div class="square-stage">
+        <img class="bg-img" src="./assets/bg/背景.png" alt="背景" />
+        <img class="cushion-img" src="./assets/bg/クッション.png" alt="クッション" />
+        <img id="dogImg" class="dog-img" alt="子犬モーション" />
+        <img id="foodImg" class="food-img" src="./assets/bg/エサあり.png" alt="ドックフード" />
+      </div>
+
+      <div class="control-area">
+        <div id="promptCard" class="prompt-card">
+          <p id="guideText" class="guide-text"></p>
+          <p id="subText" class="sub-text"></p>
+
+          <div class="voice-meter-row">
+            <span class="mic-icon"><img src="./assets/icon/voice.png" alt="マイク" class="mic-icon-img" /></span>
+            <div class="voice-bar-track">
+              <div id="voiceBarVal" class="voice-bar-val"></div>
+            </div>
+            <span id="voiceStatusText" class="voice-status-text">環境音調整中...</span>
+          </div>
+        </div>
+
+        <div id="actionBtnRow" class="action-btn-row" style="display: none;">
+          <p class="food-place-label">ドックフードを置こう</p>
+          <button id="placeFoodActionBtn" type="button" class="food-image-btn" aria-label="ドックフードを置く">
+            <img src="./assets/bg/エサあり.png" alt="ドックフードを置く" class="food-btn-img" />
+          </button>
+        </div>
+
+        <div id="skipPrompt" class="skip-prompt">
+          <button id="manualNextBtn" type="button">（音声が反応しにくい時はここをタップして次へ）</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 診断結果画面 -->
+    <section id="screen-result" class="screen">
+      <div class="result-top-hero">
+        <h2 class="result-main-title">わんこえ診断結果</h2>
+        <img id="resultBreedIcon" class="result-breed-icon" src="./assets/icon/3.png" alt="診断結果アイコン" />
+        <div class="screen-header">
+          <h3 id="resultDogTitle" class="section-title">トイプードルタイプ</h3>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="result-catch-row">
+          <p id="resCatch" class="result-catch">ぱっと明るく、親しみやすい声</p>
+          <img id="resCatchPaw" class="result-catch-paw" src="./assets/icon/hand.png" alt="肉球アイコン" />
+        </div>
+        <p id="resIntro" class="result-intro"></p>
+      </div>
+
+      <div class="card-box">
+        <p class="card-section-label">あなたの声バランス</p>
+
+        <div class="voice-chart-list">
+          <div class="voice-chart-item">
+            <div class="chart-item-head">
+              <span class="chart-title-group">
+                <img src="./assets/icon/hand.png" alt="" class="chart-title-paw" />
+                <span class="chart-item-title">声の高さ</span>
+              </span>
+              <span id="chartPitchLabel" class="chart-item-tag">高め</span>
+            </div>
+            <div class="chart-gauge-row">
+              <span class="gauge-end-label">低め</span>
+              <div class="gauge-track">
+                <div class="gauge-center-line"></div>
+                <div id="gaugePitchFill" class="gauge-fill"></div>
+                <div id="gaugePitchDot" class="gauge-dot"></div>
+              </div>
+              <span class="gauge-end-label">高め</span>
+            </div>
+          </div>
+
+          <div class="voice-chart-item">
+            <div class="chart-item-head">
+              <span class="chart-title-group">
+                <img src="./assets/icon/hand.png" alt="" class="chart-title-paw" />
+                <span class="chart-item-title">抑揚</span>
+              </span>
+              <span id="chartToneLabel" class="chart-item-tag">豊か</span>
+            </div>
+            <div class="chart-gauge-row">
+              <span class="gauge-end-label">おちつき</span>
+              <div class="gauge-track">
+                <div class="gauge-center-line"></div>
+                <div id="gaugeToneFill" class="gauge-fill"></div>
+                <div id="gaugeToneDot" class="gauge-dot"></div>
+              </div>
+              <span class="gauge-end-label">豊か</span>
+            </div>
+          </div>
+
+          <div class="voice-chart-item">
+            <div class="chart-item-head">
+              <span class="chart-title-group">
+                <img src="./assets/icon/hand.png" alt="" class="chart-title-paw" />
+                <span class="chart-item-title">話すテンポ</span>
+              </span>
+              <span id="chartTempoLabel" class="chart-item-tag">はやめ</span>
+            </div>
+            <div class="chart-gauge-row">
+              <span class="gauge-end-label">ゆったり</span>
+              <div class="gauge-track">
+                <div class="gauge-center-line"></div>
+                <div id="gaugeTempoFill" class="gauge-fill"></div>
+                <div id="gaugeTempoDot" class="gauge-dot"></div>
+              </div>
+              <span class="gauge-end-label">はやめ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-btn-row">
+        <button id="restartAllBtn" type="button">タイトルへ戻る</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

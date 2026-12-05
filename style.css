@@ -1,0 +1,858 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  background: #fdf5e6;
+  font-family: "Zen Maru Gothic", "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #6b5338;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #fdf5e6;
+}
+
+/* 画面切り替え */
+.screen {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+}
+
+.screen.is-active {
+  display: flex;
+}
+
+#screen-title,
+#screen-result {
+  position: relative;
+  padding: 24px 22px 32px;
+  gap: 15px;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 14% 12%, #ffe4e1 0%, transparent 42%),
+    radial-gradient(circle at 88% 84%, #ffefd5 0%, transparent 48%),
+    #fdf5e6;
+}
+
+/* 2. 名前決定画面レイアウト */
+#screen-name {
+  padding: 16px 20px 26px;
+  justify-content: space-between;
+  gap: 10px;
+  background:
+    radial-gradient(circle at 50% 26%, #ffe4e1 0%, transparent 56%),
+    radial-gradient(circle at 85% 88%, #ffefd5 0%, transparent 48%),
+    #fdf5e6;
+}
+
+.name-visual-area {
+  flex: 1;
+  min-height: 48dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.name-dog-stage {
+  width: 100%;
+  max-width: 380px;
+  flex: 1;
+  max-height: 44dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.name-dog-img {
+  width: 100%;
+  max-width: 360px;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.name-form-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* タイトル画面 */
+#screen-title.title-with-room {
+  overflow: hidden;
+}
+
+#screen-title.title-with-room::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./assets/bg/背景.png") center / cover no-repeat;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#screen-title.title-with-room > * {
+  position: relative;
+  z-index: 1;
+}
+
+.title-hero {
+  text-align: center;
+}
+
+.app-title {
+  margin: 6px 0;
+  font-size: 30px;
+  font-weight: 800;
+  color: #c29f73;
+  letter-spacing: 0.03em;
+}
+
+.app-subtitle,
+.section-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #8c7050;
+}
+
+.top-dog-badge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.top-dog-ring {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #fffdf9 0%, #ffefd5 55%, #ffe4e1 100%);
+  border: 3px dashed #c29f73;
+  box-shadow: 0 12px 24px rgba(210, 180, 140, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.top-dog-img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+/* 診断結果画面：上部にタイトル＋円なしの犬種アイコン＋犬種名 */
+.result-top-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.result-main-title {
+  margin: 0 0 2px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #c29f73;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.result-breed-icon {
+  width: 148px;
+  height: auto;
+  max-height: 156px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(184, 148, 104, 0.24));
+}
+
+.result-catch-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #d2b48c;
+}
+
+.result-catch {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.55;
+  color: #9e7b52;
+  text-align: center;
+}
+
+.result-catch-paw {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.result-intro {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: #6b5338;
+  text-align: center;
+  white-space: pre-line;
+}
+
+/* 簡易グラフカード */
+.card-section-label {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #9e7b52;
+  text-align: center;
+}
+
+.voice-chart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.voice-chart-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.chart-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chart-title-paw {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.chart-item-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b5338;
+}
+
+.chart-item-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: #ffe4e1;
+  border: 1px solid #d2b48c;
+  color: #8c6d49;
+}
+
+.chart-gauge-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  align-items: center;
+  gap: 8px;
+}
+
+.gauge-end-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9e7b52;
+}
+
+.gauge-end-label:first-child {
+  text-align: right;
+}
+
+.gauge-end-label:last-child {
+  text-align: left;
+}
+
+.gauge-track {
+  position: relative;
+  height: 12px;
+  background: #fffdf9;
+  border: 1.5px solid #d2b48c;
+  border-radius: 999px;
+}
+
+.gauge-center-line {
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  bottom: 1px;
+  width: 1.5px;
+  background: rgba(210, 180, 140, 0.7);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.gauge-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffefd5 0%, #f4a261 100%);
+  transition: width 0.35s ease;
+}
+
+.gauge-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #d2b48c;
+  border: 2.5px solid #fffdf9;
+  box-shadow: 0 2px 6px rgba(107, 83, 56, 0.3);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  transition: left 0.35s ease;
+}
+
+.screen-header {
+  text-align: center;
+}
+
+.section-title {
+  margin: 4px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #b89468;
+}
+
+.info-pill {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #ffe4e1;
+  border: 1px solid #d2b48c;
+  color: #9e7b52;
+}
+
+.card-box {
+  background: rgba(255, 239, 213, 0.94);
+  border: 1.5px solid #d2b48c;
+  border-radius: 20px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(210, 180, 140, 0.18);
+}
+
+.input-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #9e7b52;
+}
+
+.text-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  border: 1.5px solid #d2b48c;
+  border-radius: 14px;
+  background: #fffdf9;
+  color: #6b5338;
+  outline: none;
+}
+
+.text-input:focus {
+  border-color: #b89468;
+  box-shadow: 0 0 0 3px #ffe4e1;
+}
+
+.text-input::placeholder {
+  color: #c7ae8e;
+}
+
+.error-hint {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #c2410c;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.chip-btn {
+  padding: 6px 14px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: #ffe4e1;
+  border-color: #d2b48c;
+  color: #9e7b52;
+}
+
+.chip-btn:hover:not(:disabled) {
+  background: #ffefd5;
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+}
+
+.result-btn-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* プレイ画面上部バー */
+.play-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 16px;
+  background: #ffe4e1;
+  border-bottom: 1.5px solid #d2b48c;
+}
+
+/* 正方形ステージ */
+.square-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #faebd7;
+  flex-shrink: 0;
+}
+
+/* 1番奥：背景PNG */
+.bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* 2番目：クッションPNG */
+.cushion-img {
+  position: absolute;
+  left: 35%;
+  bottom: 15%;
+  transform: translateX(-50%);
+  width: 65%;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 3番目：子犬の連番PNG（基本設定） */
+.dog-img {
+  position: absolute;
+  left: 37%;
+  bottom: 25%;
+  transform: translateX(-50%);
+  width: 30%;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 各モーションごとのサイズ・位置調整 */
+.dog-img.sleep           { width: 30%; left: 37%; bottom: 25%; }
+.dog-img.halfAwake       { width: 30%; left: 37%; bottom: 25%; }
+.dog-img.awake           { width: 30%; left: 37%; bottom: 25%; }
+.dog-img.standBack       { width: 35%; left: 37%; bottom: 25%; }
+.dog-img.scratchBack     { width: 35%; left: 37%; bottom: 25%; }
+.dog-img.backIdle        { width: 30%; left: 37%; bottom: 25%; }
+.dog-img.noticeBack      { width: 35%; left: 37%; bottom: 25%; }
+/* tiltHead / runHappy は JS の moveFrom / moveTo でコマごとに動かす */
+.dog-img.tiltHead        { width: 30%; left: 37%; bottom: 21%; }
+.dog-img.walkBack        { width: 30%; left: 37%; bottom: 25%; }
+.dog-img.runHappy        { width: 33%; left: 37%; bottom: 19%; }
+/* 駆け寄りゴール地点（left: 53%, bottom: 4%, width: 54%）に合わせる */
+.dog-img.sitFlat         { width: 54%; left: 53%; bottom: 4%; }
+.dog-img.sit             { width: 54%; left: 53%; bottom: 4%; }
+.dog-img.paw             { width: 54%; left: 53%; bottom: 4%; }
+.dog-img.okawari         { width: 54%; left: 53%; bottom: 4%; }
+.dog-img.eat             { width: 54%; left: 53%; bottom: 4%; }
+.dog-img.eatEnd          { width: 54%; left: 53%; bottom: 4%; }
+.dog-img.wagTailAfterEat { width: 54%; left: 53%; bottom: 4%; }
+.dog-img.praiseClatter   { width: 54%; left: 53%; bottom: 4%; }
+.dog-img.praiseJump      { width: 54%; left: 53%; bottom: 4%; }
+
+/* 4番目：ドックフードPNG（子犬の少し下・手前に配置） */
+.food-img {
+  display: none;
+  position: absolute;
+  left: 53%;
+  bottom: -1.4%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.food-img.is-visible {
+  display: block;
+}
+
+.control-area {
+  flex: 1;
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 26px;
+  justify-content: center;
+  text-align: center;
+  background: #fdf5e6;
+}
+
+.prompt-card {
+  background: rgba(255, 239, 213, 0.94);
+  border: 1.5px solid #d2b48c;
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow: 0 6px 18px rgba(210, 180, 140, 0.16);
+}
+
+.guide-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: bold;
+  color: #6b5338;
+  min-height: 24px;
+}
+
+.sub-text {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #9e7b52;
+  min-height: 18px;
+}
+
+.voice-meter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.mic-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.mic-icon-img {
+  width: 22px;
+  height: 22px;
+  display: block;
+  object-fit: contain;
+}
+
+.voice-bar-track {
+  flex: 1;
+  height: 10px;
+  background: #fffdf9;
+  border: 1px solid #d2b48c;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.voice-bar-val {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #f4a261, #e76f51);
+  transition: width 0.08s linear;
+}
+
+.voice-status-text {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #9e7b52;
+  min-width: 92px;
+  text-align: right;
+}
+
+/* フード配置待ち：上に「ドックフードを置こう」、下に円形ボタンを縦並び */
+.action-btn-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.food-place-label {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #6b5338;
+}
+
+.food-image-btn {
+  width: 148px;
+  height: 148px;
+  padding: 0;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #fffdf9 0%, #ffefd5 55%, #ffe4e1 100%);
+  border: 3px solid #d2b48c;
+  box-shadow:
+    0 0 0 6px #ffe4e1,
+    0 10px 20px rgba(210, 180, 140, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.food-image-btn:hover:not(:disabled) {
+  background: linear-gradient(150deg, #fffdf9 0%, #ffe4e1 100%);
+  transform: translateY(-2px);
+}
+
+.food-btn-img {
+  width: 160%;
+  height: 160%;
+  display: block;
+  object-fit: contain;
+  transform: translate(3.5px, -75px);
+}
+
+.skip-prompt {
+  text-align: center;
+  margin-top: 2px;
+}
+
+.skip-prompt button {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #9e7b52;
+  text-decoration: underline;
+}
+
+.skip-prompt button:hover:not(:disabled) {
+  background: none;
+  transform: none;
+  color: #6b5338;
+}
+
+button {
+  padding: 11px 12px;
+  font-size: 13.5px;
+  font-weight: bold;
+  font-family: inherit;
+  border: 1.5px solid #d2b48c;
+  border-radius: 12px;
+  background: #ffefd5;
+  color: #8c6d49;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #ffe4e1;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: #d2b48c;
+  color: #fffdf9;
+  border-color: #c29f73;
+}
+
+button.primary:hover:not(:disabled) {
+  background: #c4a277;
+}
+
+.start-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.start-btn__paw {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.start-btn:hover:not(:disabled) .start-btn__paw--left {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.start-btn:hover:not(:disabled) .start-btn__paw--right {
+  transform: rotate(8deg) scale(1.06);
+}
+
+.wide-btn {
+  width: 100%;
+}
+
+/* PC向けレスポンシブ対応（820px以上） */
+@media (min-width: 820px) {
+  body {
+    display: block;
+    background:
+      radial-gradient(circle at 14% 12%, #ffe4e1 0%, transparent 42%),
+      radial-gradient(circle at 88% 84%, #ffefd5 0%, transparent 48%),
+      #fdf5e6;
+  }
+
+  .app-container {
+    width: 100%;
+    max-width: none;
+    min-height: 100dvh;
+    background: transparent;
+  }
+
+  #screen-title,
+  #screen-result {
+    min-height: 100dvh;
+    padding: 48px 32px;
+    background: transparent;
+  }
+
+  #screen-title.title-with-room::before {
+    opacity: 0.14;
+  }
+
+  #screen-title > *,
+  #screen-result > * {
+    width: 100%;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .result-main-title {
+    font-size: 32px;
+  }
+
+  .result-breed-icon {
+    width: 176px;
+    max-height: 184px;
+  }
+
+  #screen-name.is-active {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    max-width: 1080px;
+    width: 100%;
+    margin: 0 auto;
+    min-height: 100dvh;
+    padding: 40px 48px;
+    background: transparent;
+  }
+
+  .name-visual-area {
+    min-height: auto;
+  }
+
+  .name-dog-stage {
+    max-width: 480px;
+    max-height: 62dvh;
+  }
+
+  .name-dog-img {
+    max-width: 460px;
+  }
+
+  .name-form-area {
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .app-title {
+    font-size: 36px;
+  }
+
+  .top-dog-ring {
+    width: 210px;
+    height: 210px;
+  }
+
+  #screen-play.is-active {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 100dvh;
+    align-items: stretch;
+  }
+
+  .play-topbar {
+    grid-column: 1 / -1;
+    padding: 12px 24px;
+    background: rgba(255, 228, 225, 0.85);
+    border-bottom: 1px solid rgba(210, 180, 140, 0.45);
+  }
+
+  .square-stage {
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin: auto;
+  }
+
+  .control-area {
+    padding: 24px 32px;
+    justify-content: center;
+    background: transparent;
+  }
+}
